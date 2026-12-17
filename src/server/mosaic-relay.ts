@@ -112,7 +112,12 @@ class MosaicRelay {
     const server = createServer((req, res) => {
       const match = req.url?.match(/^\/api\/course\/([^/?]+)/);
       if (match) {
-        void this.serveCourse(decodeURIComponent(match[1]), res);
+        const url = new URL(req.url!, 'http://localhost');
+        void this.serveCourse(
+          decodeURIComponent(match[1]),
+          url.searchParams.get('fetchPolyline') == 'true',
+          res,
+        );
       } else {
         res.writeHead(404).end();
       }
@@ -121,9 +126,9 @@ class MosaicRelay {
     server.listen(port, () => console.log(`relay listening on :${port}`));
   }
 
-  async serveCourse(vehicleId: string, res: ServerResponse): Promise<void> {
+  async serveCourse(vehicleId: string, fetchPolyline: boolean, res: ServerResponse): Promise<void> {
     try {
-      const course = await this.courseFor(vehicleId);
+      const course = await this.courseFor(vehicleId, fetchPolyline);
       res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(course));
     } catch (err) {
       res
@@ -254,7 +259,7 @@ class MosaicRelay {
     this.dirty.add(journeyID);
   }
 
-  private async courseFor(vehicleId: string): Promise<JourneyCourse> {
+  private async courseFor(vehicleId: string, fetchPolyline: boolean): Promise<JourneyCourse> {
     const vehicle = this.vehicles.get(vehicleId);
     if (!vehicle) throw new Error('Fahrzeug nicht mehr aktiv');
 
@@ -268,7 +273,7 @@ class MosaicRelay {
     const isRisVehicle =
       !journey?.stationId && !!journey?.journeyId && journey.journeyId === vehicle.id;
     const course = isRisVehicle
-      ? await fetchRisJourneyCourse(vehicle)
+      ? await fetchRisJourneyCourse(vehicle, fetchPolyline)
       : await fetchJourneyCourse(vehicle, undefined);
     this.courseCache.set(cacheKey, { at: Date.now(), course });
     for (const [key, entry] of this.courseCache) {

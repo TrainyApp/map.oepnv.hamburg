@@ -168,7 +168,7 @@ function toStops(events: JourneyEvent[]): CourseStop[] {
   return stops;
 }
 
-export async function fetchRisJourneyCourse(vehicle: LiveVehicle): Promise<JourneyCourse> {
+export async function fetchRisJourneyCourse(vehicle: LiveVehicle, doFetchPolyline: boolean): Promise<JourneyCourse> {
   const dbApiUrl = process.env['DB_API_URL'];
   const clientId = process.env['DB_CLIENT_ID'];
   const apiKey = process.env['DB_API_KEY'];
@@ -186,10 +186,11 @@ export async function fetchRisJourneyCourse(vehicle: LiveVehicle): Promise<Journ
       },
     }),
 
-    fetchPolyline(vehicle.id).catch((err: Error): [number, number][] => {
-      console.error('ris-journeys:', err.message);
-      return [];
-    }),
+    doFetchPolyline ? fetchPolyline(vehicle.id).catch((err: Error): [number, number][] => {
+          console.error('ris-journeys:', err.message);
+          return [];
+        })
+      : Promise.resolve([]),
   ]);
 
   if (error || !journey) {

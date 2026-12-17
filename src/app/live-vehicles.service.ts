@@ -72,7 +72,7 @@ export class LiveVehiclesService {
   }
 
   async loadCourse(vehicleId: string): Promise<JourneyCourse> {
-    const response = await fetch(`/api/course/${vehicleId}`);
+    const response = await fetch(`/api/course/${vehicleId}?fetchPolyline=true`);
     const body = (await response.json()) as JourneyCourse | { error: string };
     if (!response.ok || 'error' in body) {
       throw new Error('error' in body ? body.error : `HTTP ${response.status}`);

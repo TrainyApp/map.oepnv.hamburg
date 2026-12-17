@@ -33,7 +33,7 @@ app.get('/health', (_, res) => {
 });
 
 app.get('/api/course/:vehicleId', (req, res) => {
-  void getRelay().serveCourse(req.params.vehicleId, res);
+  void getRelay().serveCourse(req.params.vehicleId, req.query['fetchPolyline'] == 'true', res);
 });
 
 app.use(
