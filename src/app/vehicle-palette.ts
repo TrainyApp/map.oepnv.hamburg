@@ -40,7 +40,7 @@ const CATEGORY_COLOR: Record<string, string> = {
   LONG_DISTANCE: '#4a4a4a',
   XPRESSBUS: '#00b1aa',
   BUS: '#e2001a',
-  FERRY: '#009fe3',
+  SHIP: '#009fe3',
   DEMAND_RESPONSIVE: '#e91e63',
 };
 
@@ -52,7 +52,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   LONG_DISTANCE: 'Fernverkehr',
   XPRESSBUS: 'XpressBus',
   BUS: 'Bus',
-  FERRY: 'Fähre',
+  SHIP: 'Fähre',
   DEMAND_RESPONSIVE: 'On-Demand',
   [UNKNOWN_TYPE]: 'unbekannt',
 };
