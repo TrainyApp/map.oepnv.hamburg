@@ -8,6 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
+  "engines": {
+    "node": ">=26.15.1"
+  },
   "private": true,
   "packageManager": "pnpm@12.4.2",
   "dependencies": {

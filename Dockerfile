@@ -1,4 +1,4 @@
-FROM node:23-alpine
+FROM node:26-alpine
 WORKDIR /usr/app
 
 COPY dist/map.oepnv.hamburg /usr/app/dist/app
